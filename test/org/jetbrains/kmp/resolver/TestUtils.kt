@@ -71,10 +71,11 @@ internal suspend fun <T> testMultiplatformResolver(
 /** Credentials applying to no request, for resolutions against public repositories. */
 internal val noCredentials = RequestCredentials { Authentication.NotApplicable }
 
-private val json = Json {
-    prettyPrintIndent = "  "
-    prettyPrint = true
-}
+private val json =
+    Json(from = manifestJson) {
+        prettyPrintIndent = "  "
+        prettyPrint = true
+    }
 
 /**
  * Directory the manifests of [assertUsingManifest] are recorded to instead of being compared, to
@@ -87,31 +88,14 @@ private val recordedManifestsDirectory: Path? =
 /**
  * Asserts using the given [manifestResourceFilepath] to improve readability of diff in tests, it's
  * easier to read a JSON diff. The manifest is the one `generate-bazel-manifest` writes for the
- * given inputs, by a development build of the resolver.
+ * resolved [libraries], pretty-printed.
  */
 internal fun assertUsingManifest(
-    coordinates: List<String>,
-    repositories: List<String>,
-    platforms: Set<ManifestPlatform>,
-    substitutions: Substitutions,
     libraries: List<MultiplatformVariant>,
     manifestResourceFilepath: String,
 ) {
-    val actual =
-        BazelManifest.of(
-            inputs =
-                ManifestInputs.of(
-                    platforms = platforms,
-                    coordinates = coordinates,
-                    repositories = repositories,
-                    substitutions = substitutions,
-                    npmRegistry = null,
-                    npmPackageVersions = emptyMap(),
-                ),
-            resolverVersion = "dev",
-            variants = libraries,
-        )
-    val actualJson = json.encodeToString(BazelManifest.serializer(), actual)
+    val actualJson =
+        json.encodeToString(BazelManifest.serializer(), BazelManifest.of(variants = libraries))
 
     when (val directory = recordedManifestsDirectory) {
         null ->

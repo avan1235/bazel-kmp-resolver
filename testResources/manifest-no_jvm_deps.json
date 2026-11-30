@@ -1,18 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "7656207838512632966e19c67b8918ac7c41fd72c9bb30279f8e659f272425d2",
-  "askedPlatforms": [
-    "wasmjs"
-  ],
-  "askedCoordinates": [
-    "ai.jetbrains.code.files:code-files-model:1.0.0-beta.167"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2",
-    "https://cache-redirector.jetbrains.com/packages.jetbrains.team/maven/p/grazi/grazie-platform-public"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "ai.jetbrains.code.files:code-files-model:1.0.0-beta.167": {
       "id": "ai.jetbrains.code.files:code-files-model:1.0.0-beta.167",

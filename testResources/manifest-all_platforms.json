@@ -1,24 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "4e5edb31b791efb172a39571452fe731c8625a0201aec4186b6f22bba3600416",
-  "askedPlatforms": [
-    "wasmjs",
-    "ios_arm64",
-    "ios_simulator_arm64",
-    "linux_arm64",
-    "linux_x64",
-    "macos_arm64",
-    "android",
-    "jvm"
-  ],
-  "askedCoordinates": [
-    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "org.jetbrains.kotlin:kotlin-stdlib:2.1.0": {
       "id": "org.jetbrains.kotlin:kotlin-stdlib:2.1.0",

@@ -6,9 +6,15 @@ import kotlin.io.path.readText
 import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 class GenerateBazelManifestCommandTest {
     @Test
@@ -32,11 +38,48 @@ class GenerateBazelManifestCommandTest {
                         )
 
                 assertEquals(0, result.statusCode, result.output)
-                val manifest =
-                    Json.decodeFromString(BazelManifest.serializer(), manifestFile.readText())
-                assertEquals(listOf("linux_x64"), manifest.askedPlatforms)
                 // a JVM library publishes no klib
-                assertEquals(emptyMap(), manifest.libraries)
+                assertEquals("""{"libraries":{}}""", manifestFile.readText())
+            }
+        }
+
+    @Test
+    fun `a manifest holds the resolved libraries only, without null properties`(): Unit =
+        withLocalMavenRepository { repository ->
+            runBlocking {
+                val directory = createTempDirectory("generate-bazel-manifest")
+                val manifestFile = directory.resolve("manifest.json")
+
+                val result =
+                    BazelKmpResolverCommand()
+                        .test(
+                            listOf(
+                                "generate-bazel-manifest",
+                                "--coordinate=$LOCAL_LIBRARY_COORDINATES",
+                                "--repository=$repository",
+                                "--platform=jvm",
+                                "--cache-dir=${directory.resolve("cache")}",
+                                "--output-manifest-file=$manifestFile",
+                            ),
+                        )
+
+                assertEquals(0, result.statusCode, result.output)
+                val manifest = Json.parseToJsonElement(manifestFile.readText()).jsonObject
+                assertEquals(setOf("libraries"), manifest.keys)
+                val library = manifest.getValue("libraries").jsonObject.values.single().jsonObject
+                val variant = library.getValue("variants").jsonArray.single().jsonObject
+                assertEquals(JsonPrimitive("jvm"), variant["type"])
+                // the library publishes no sources
+                assertFalse("sourceJar" in variant)
+                val decoded =
+                    manifestJson
+                        .decodeFromString(BazelManifest.serializer(), manifestFile.readText())
+                        .libraries
+                        .values
+                        .single()
+                        .variants
+                        .single()
+                assertNull(assertIs<MultiplatformVariant.Jvm>(decoded).sourceJar)
             }
         }
 

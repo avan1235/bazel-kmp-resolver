@@ -108,16 +108,13 @@ jobs:
           test -f "$binary"
           "$binary" --help >/dev/null
           "$binary" --version | grep -F "${VERSION:-dev}"
-          inputs=(
-            --coordinate=org.jetbrains.kotlinx:atomicfu:0.26.1
-            --repository=https://repo1.maven.org/maven2
-            --platform=linux_x64
-          )
-          "$binary" generate-bazel-manifest "${inputs[@]}" \
+          "$binary" generate-bazel-manifest \
+            --coordinate=org.jetbrains.kotlinx:atomicfu:0.26.1 \
+            --repository=https://repo1.maven.org/maven2 \
+            --platform=linux_x64 \
             --cache-dir=build/smoke-test/cache \
             --output-manifest-file=build/smoke-test/manifest.json
           grep -F '"platform":"linux_x64"' build/smoke-test/manifest.json
-          "$binary" check-bazel-manifest "${inputs[@]}" --manifest-file=build/smoke-test/manifest.json
       - name: Upload native binary artifact
         uses: actions/upload-artifact@v7
         with:

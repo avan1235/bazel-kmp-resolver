@@ -8,14 +8,16 @@ import com.github.ajalt.clikt.parameters.options.unique
 import com.github.ajalt.clikt.parameters.types.choice
 
 /**
- * Options of the inputs a manifest is resolved from, shared by the commands generating and checking
- * manifests so that both digest the same [ManifestInputs].
+ * Options of the inputs a manifest is resolved from: the same inputs resolve the same manifest,
+ * whatever their order, so a caller keeping a manifest tells from them whether it is stale. The
+ * options only changing how a resolution runs (cache, credentials, timeouts, Node.js) are not
+ * inputs.
  */
 internal class ResolutionInputsOptions :
     OptionGroup(
         name = "Resolution inputs",
         help =
-            "Options a manifest is resolved from, digested into its inputsHash: check-bazel-manifest takes the ones generate-bazel-manifest was given.",
+            "Options a manifest is resolved from: the same ones resolve the same manifest, whatever their order.",
     ) {
     val coordinates: List<String> by
         option(
@@ -104,15 +106,4 @@ internal class ResolutionInputsOptions :
                 name to version
             }
             .multiple(required = false)
-
-    fun manifestInputs(): ManifestInputs =
-        ManifestInputs.of(
-            platforms = platforms,
-            coordinates = coordinates,
-            repositories = repositories,
-            substitutions = substitutions.toMap(),
-            ignoredPublishedChecksums = ignoredPublishedChecksums,
-            npmRegistry = npmRegistry,
-            npmPackageVersions = npmPackageVersions.toMap(),
-        )
 }

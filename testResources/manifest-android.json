@@ -1,20 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "27233e0d65fbe69094d54e4b1420949506aa03ec61c541b0262cf4930c6f6c39",
-  "askedPlatforms": [
-    "android"
-  ],
-  "askedCoordinates": [
-    "androidx.annotation:annotation-experimental:1.4.1",
-    "androidx.annotation:annotation:1.9.1",
-    "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2",
-    "https://dl.google.com/dl/android/maven2"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "androidx.annotation:annotation-experimental:1.4.1": {
       "id": "androidx.annotation:annotation-experimental:1.4.1",

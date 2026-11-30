@@ -10,11 +10,11 @@ suspend fun main(args: Array<String>) {
     BazelKmpResolverCommand().main(args)
 }
 
-/** Root command of the resolver, whose subcommands generate and check manifests. */
+/** Root command of the resolver, whose subcommand generates manifests. */
 class BazelKmpResolverCommand : SuspendingNoOpCliktCommand("bazel-kmp-resolver") {
     init {
         versionOption(resolverVersion)
-        subcommands(GenerateBazelManifestCommand(), CheckBazelManifestCommand())
+        subcommands(GenerateBazelManifestCommand())
     }
 
     override fun help(context: Context): String =

@@ -59,10 +59,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-ktor_resolution.json",
         )
@@ -91,10 +87,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-no_jvm.json",
         )
@@ -150,10 +142,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = substitutions,
             libraries = actual,
             manifestResourceFilepath = "manifest-with_substitutions.json",
         )
@@ -184,10 +172,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-jvm_resolution.json",
         )
@@ -218,10 +202,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-wasmjs_jvm.json",
         )
@@ -256,10 +236,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-native_linux_x64.json",
         )
@@ -288,10 +264,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-native_cinterop_curl.json",
         )
@@ -324,10 +296,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-android.json",
         )
@@ -538,10 +506,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-android_jvm.json",
         )
@@ -572,10 +536,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-all_platforms.json",
         )
@@ -612,10 +572,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = substitutions,
             libraries = actual,
             manifestResourceFilepath = "manifest-with_substitutions_jvm.json",
         )
@@ -656,10 +612,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = substitutions,
             libraries = actual,
             manifestResourceFilepath = "manifest-substituted_without_kmp_parent.json",
         )
@@ -702,10 +654,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = substitutions,
             libraries = actual,
             manifestResourceFilepath = "manifest-with_substitutions_and_substitute.json",
         )
@@ -739,10 +687,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-variant_requested_directly.json",
         )
@@ -772,10 +716,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-no_jvm_deps.json",
         )
@@ -805,10 +745,6 @@ class MultiplatformResolverTest {
             }
 
         assertUsingManifest(
-            coordinates = coordinates,
-            repositories = repositories,
-            platforms = platforms,
-            substitutions = emptyMap(),
             libraries = actual,
             manifestResourceFilepath = "manifest-npm_datetime.json",
         )

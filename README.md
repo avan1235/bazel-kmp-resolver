@@ -1,12 +1,13 @@
 # bazel-kmp-resolver
 
 A resolver of Kotlin Multiplatform dependencies that produces a manifest of that resolution, to be used notably in Bazel
-repository rules
+module extensions
 
 ## Usage
 
-The resolver is not meant to be use standalone, it will be used in a Bazel repository rule: the manifest it writes, and
-how Bazel targets are generated from it, are specified in [docs/manifest.md](docs/manifest.md).
+The resolver is not meant to be used standalone: the `kmp_maven` module extension of rules_kotlin runs it and keeps the
+manifest it writes in `MODULE.bazel.lock`. The manifest, and how Bazel targets are generated from it, are specified in
+[docs/manifest.md](docs/manifest.md).
 
 But you could try it out by running:
 
@@ -30,25 +31,22 @@ Only `wasmjs` needs Node.js, to resolve the NPM dependencies its klibs declare: 
 ./kotlin run --module bazel-kmp-resolver --main-class org.jetbrains.kmp.resolver.MainKt -- generate-bazel-manifest --output-manifest-file=./build/kmp-local-cache/manifest.json --cache-dir=./build/kmp-local-cache --repository=https://repo1.maven.org/maven2 --coordinate=io.ktor:ktor-client-core:3.4.3 --platform=wasmjs --node-executable=./build/node/dist/bin/node --npm-cli-js=./build/node/dist/lib/node_modules/npm/bin/npm-cli.js
 ```
 
-### Pinned manifests
+### Kept manifests
 
-The manifest records the resolution inputs it is generated from (`--coordinate`, `--platform`, `--repository`,
-`--substitution`, `--ignore-published-checksums`, `--npm-registry`, `--npm-package-version`) as an `inputsHash`, along with its `schemaVersion` and the
-`resolverVersion`. `check-bazel-manifest` takes the same inputs and exits with a non-zero status when the manifest was
-generated from other inputs or follows another schema, telling that a committed manifest must be generated again:
+The manifest holds the resolved libraries only. It records neither a schema version nor the resolution inputs it is
+generated from (`--coordinate`, `--platform`, `--repository`, `--substitution`, `--ignore-published-checksums`,
+`--npm-registry`, `--npm-package-version`): rules_kotlin pins the release of the resolver it runs, records the inputs
+and that release next to the manifest it keeps in `MODULE.bazel.lock`, and resolves again when either changes.
 
-```shell
-./kotlin run --module bazel-kmp-resolver --main-class org.jetbrains.kmp.resolver.MainKt -- check-bazel-manifest --manifest-file=./build/kmp-local-cache/manifest.json --repository=https://repo1.maven.org/maven2 --repository=https://dl.google.com/dl/android/maven2 --coordinate=io.ktor:ktor-client-cio:3.5.0 --platform=jvm --platform=android --platform=linux_x64 --platform=ios_arm64
-```
-
-`--version` prints the version of the resolver, the one recorded in the manifests it generates.
+`--version` prints the version of the resolver.
 
 ### Authentication
 
 Private repositories are authenticated in two ways, both optional:
 
 - `--repository-credentials-file`: a JSON list of `{"repositoryUrl", "username", "password"}` entries, sent as basic
-  authentication with the requests under each repository URL (Bazel's `kmp.bzl` fills it from `NETRC`).
+  authentication with the requests under each repository URL (the `kmp_maven` extension of rules_kotlin fills it from
+  the netrc file).
 - `--credential-helper=[scope=]path`: a [Bazel credential helper](https://github.com/EngFlow/credential-helper-spec),
   run as `path get` with `{"uri": "..."}` on its standard input, whose `headers` are added to every request of a matching
   host. The syntax and matching rules are those of Bazel's `--credential_helper` (`%workspace%` is not expanded, the

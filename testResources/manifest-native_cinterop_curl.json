@@ -1,17 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "55159b59e8b0ef1933e2002c7441b6ae55f6f6daca1f868470b487520cea83ca",
-  "askedPlatforms": [
-    "linux_x64"
-  ],
-  "askedCoordinates": [
-    "io.ktor:ktor-client-curl:3.4.3"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "io.ktor:ktor-client-core:3.4.3": {
       "id": "io.ktor:ktor-client-core:3.4.3",

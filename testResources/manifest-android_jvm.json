@@ -1,18 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "f1c5fd2d4346f5f29ca91e53bd80f3e76bf1eeceb2f47608c7400ccdc4d794a8",
-  "askedPlatforms": [
-    "android",
-    "jvm"
-  ],
-  "askedCoordinates": [
-    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "org.jetbrains.kotlin:kotlin-stdlib:2.1.0": {
       "id": "org.jetbrains.kotlin:kotlin-stdlib:2.1.0",

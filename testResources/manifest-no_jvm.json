@@ -1,17 +1,4 @@
 {
-  "schemaVersion": 2,
-  "resolverVersion": "dev",
-  "inputsHash": "8169c54b40f9fc2764e032d2405f15b383af0eb09a85e235f12160b3adc1573e",
-  "askedPlatforms": [
-    "wasmjs"
-  ],
-  "askedCoordinates": [
-    "org.jetbrains.kotlin:kotlin-reflect:2.4.0"
-  ],
-  "askedRepositories": [
-    "https://repo1.maven.org/maven2"
-  ],
-  "askedSubstitutions": [],
   "libraries": {
     "org.jetbrains.kotlin:kotlin-stdlib:2.4.0": {
       "id": "org.jetbrains.kotlin:kotlin-stdlib:2.4.0",

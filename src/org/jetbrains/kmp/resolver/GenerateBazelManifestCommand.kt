@@ -15,7 +15,6 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.encodeToStream
 import org.jetbrains.amper.dependency.resolution.MavenRepository
 import org.jetbrains.kmp.resolver.auth.BasicRepositoryCredentials
@@ -151,7 +150,6 @@ class GenerateBazelManifestCommand : SuspendingCliktCommand("generate-bazel-mani
 
     @OptIn(ExperimentalSerializationApi::class)
     override suspend fun run() {
-        val manifestInputs = inputs.manifestInputs()
         // NPM dependencies are only declared by wasmJs klibs: Node.js is only needed to resolve
         // them
         val npmResolver =
@@ -216,20 +214,12 @@ class GenerateBazelManifestCommand : SuspendingCliktCommand("generate-bazel-mani
                             ignoredPublishedChecksums = inputs.ignoredPublishedChecksums,
                             npmResolver = npmResolver,
                         )
-                    BazelManifest.of(
-                        inputs = manifestInputs,
-                        resolverVersion = resolverVersion,
-                        variants = resolver.resolve(inputs.coordinates),
-                    )
+                    BazelManifest.of(variants = resolver.resolve(inputs.coordinates))
                 }
             }
         outputManifest.createParentDirectories()
-        outputManifest.outputStream().use { output -> json.encodeToStream(manifest, output) }
-    }
-
-    companion object {
-        private val json = Json {
-            allowStructuredMapKeys = true
+        outputManifest.outputStream().use { output ->
+            manifestJson.encodeToStream(manifest, output)
         }
     }
 }
